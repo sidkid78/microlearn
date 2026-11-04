@@ -11,8 +11,8 @@
     "test": "vitest run --passWithNoTests",
     "typegen": "next typegen",
     "check:routes": "tsc -p tsconfig.json --noEmit",
-    "pregate": "npm run typecheck",
-    "gate": "npm run test",
+    "pregate": "pnpm run typecheck",
+    "gate": "pnpm run test",
     "seed:dev": "node scripts/seed-dev-user.mjs",
     "seed:lesson": "node scripts/seed-dev-lesson.mjs"
   },
@@ -23,14 +23,14 @@
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "zod": "^3.25.76",
-    "@google/genai": "latest",
-    "@supabase/ssr": "latest",
-    "canvas-confetti": "latest",
-    "hls.js": "latest",
-    "inngest": "latest",
-    "lucide-react": "latest",
-    "stripe": "latest",
-    "web-push": "latest"
+    "@google/genai": "^2.23.0",
+    "@supabase/ssr": "^0.12.7",
+    "canvas-confetti": "^1.9.4",
+    "hls.js": "^1.7.3",
+    "inngest": "^4.20.0",
+    "lucide-react": "^1.47.0",
+    "stripe": "^22.6.2",
+    "web-push": "^3.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
@@ -40,5 +40,14 @@
     "@types/react-dom": "^19.3.0",
     "typescript": "^5.9.3",
     "vitest": "^5.0.1"
+  },
+  "packageManager": "pnpm@10.12.4",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "unrs-resolver",
+      "@tailwindcss/oxide"
+    ]
   }
 }
