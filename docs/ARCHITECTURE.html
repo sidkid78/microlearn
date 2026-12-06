@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ARCHITECTURE.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="architecture">Architecture</h1>
+<h2 id="data-model">Data model</h2>
+<p>Seven tables, defined in <code>supabase/migrations/0001_db_schema_rls.sql</code> and
+typed in <code>src/lib/database.types.ts</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>niche_professions</code></td>
+<td>the audiences content is produced for; the pipeline iterates the active ones</td>
+</tr>
+<tr>
+<td><code>topics</code></td>
+<td>per-profession subjects, with category and difficulty</td>
+</tr>
+<tr>
+<td><code>generated_videos</code></td>
+<td>one row per produced lesson: script, storage paths, <code>generation_status</code>, captions, AI metadata</td>
+</tr>
+<tr>
+<td><code>user_feed_deliveries</code></td>
+<td>the join that puts a video in a user's feed on a given day, with watch state</td>
+</tr>
+<tr>
+<td><code>user_streaks</code></td>
+<td>current and longest streak per user</td>
+</tr>
+<tr>
+<td><code>subscription_tiers</code></td>
+<td>what a plan unlocks</td>
+</tr>
+<tr>
+<td><code>profiles</code></td>
+<td>user profile, including the plan they are on</td>
+</tr>
+</tbody>
+</table>
+<p><code>src/lib/database.types.ts</code> is <strong>generated</strong> by
+<code>supabase gen types typescript --local</code>. Do not hand-write a <code>Database</code> or
+<code>Tables</code> interface beside it. A hand-written one omits the <code>Relationships</code>
+key that postgrest's <code>GenericTable</code> requires, which silently collapses
+every row to <code>never</code> — and the compiler reports that only at the call
+sites, never at the definition.</p>
+<p>A lesson is <strong>narration plus slides</strong>, not a rendered MP4. Two columns on
+<code>generated_videos</code> carry names that predate that change and were kept
+rather than migrated:</p>
+<ul>
+<li><code>video_storage_path</code> holds the <strong><code>.wav</code> narration</strong> — it means &quot;the
+asset the player loads&quot;.</li>
+<li><code>ai_metadata</code> carries the slide manifest (<code>{sequence, startSecond, endSecond, storagePath, onScreenHook}[]</code>) alongside the palette,
+scenes, and the model ids used. The player reads it as one blob, so a
+column per field would be a migration for nothing.</li>
+</ul>
+<p>Row-level security is on. Client-side reads go through the anon key and
+are constrained by policy; anything that must bypass RLS uses a service
+role client and belongs on the server only.</p>
+<p>Both storage buckets — <code>learning-videos</code> and <code>learning-thumbnails</code> — are
+<strong>private</strong>. Reads go through <code>createSignedUrl</code>, not <code>getPublicUrl</code>:
+<code>getPublicUrl</code> is a string builder that never contacts the server, so
+against a private bucket it returns a URL that 404s without throwing.
+The assets simply do not appear and nothing reports why.
+<code>learning-videos</code> holds the narration <em>and</em> the slides, so its MIME
+allowlist covers <code>audio/wav</code> and <code>image/*</code> as well as the legacy video
+types.</p>
+<h2 id="the-supabase-clients">The Supabase clients</h2>
+<p>Picking the wrong one is the most common mistake in this codebase.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Runs in</th>
+<th>Key</th>
+<th>Use for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/lib/supabase/server.ts</code></td>
+<td>server components, route handlers, server actions</td>
+<td>anon + user session</td>
+<td>rendering and paginating as the signed-in user</td>
+</tr>
+<tr>
+<td><code>src/lib/supabase/admin.ts</code></td>
+<td>server only</td>
+<td><strong>service role</strong></td>
+<td>webhook reconciliation, cron dispatch, the dev bypass</td>
+</tr>
+<tr>
+<td><code>src/lib/supabase/service.ts</code></td>
+<td>server only</td>
+<td><strong>service role</strong></td>
+<td>the Inngest pipeline, and nothing else</td>
+</tr>
+</tbody>
+</table>
+<p><strong>There is no browser client.</strong> There was one — <code>src/lib/supabase/client.ts</code>,
+used by <code>feed-scroller.tsx</code> to page the feed — and it was deleted along
+with that query. The browser cannot sign a private-bucket URL and has no
+session at all under the dev bypass, so pagination became a server
+action. Nothing client-side talks to Supabase directly now; if you need
+that back (realtime, say), add it deliberately rather than reaching for
+<code>createBrowserClient</code> out of habit.</p>
+<p><code>service.ts</code> and <code>admin.ts</code> are the same client written twice — both
+export a memoised <code>getSupabaseAdmin()</code> over <code>SUPABASE_SERVICE_ROLE_KEY</code>.
+Two tickets built one independently of the other; only
+<code>src/app/api/inngest/route.ts</code> imports <code>service.ts</code>. They are listed
+separately here because the duplication is real and you will meet it, not
+because the distinction means anything. Collapsing them is safe.</p>
+<p><code>src/lib/supabase/middleware.ts</code> refreshes the auth session on each
+request. It is called from <code>src/middleware.ts</code>, the Next convention file
+the framework loads by name — nothing imports <code>src/middleware.ts</code> itself,
+and nothing should.</p>
+<h2 id="request-paths">Request paths</h2>
+<h3 id="get---the-feed"><code>GET /</code> — the feed</h3>
+<p><code>src/app/page.tsx</code> is a server component:</p>
+<ol>
+<li>reads the session; no user renders <code>DailyDropLockedCard</code></li>
+<li>loads the profile and computes entitlements</li>
+<li>locked renders <code>DailyDropLockedCard</code> with the next drop hour</li>
+<li>unlocked loads today's deliveries and streak, renders <code>FeedContainer</code></li>
+</ol>
+<p>In development, step 1 falls through to <code>DEV_BYPASS_USER_ID</code> when there
+is no session — see <a href="DEVELOPMENT.md#running-without-auth">DEVELOPMENT.md</a>.</p>
+<p>Storage paths are turned into signed URLs here, on the server, before
+anything reaches the browser: the narration, the thumbnail, and every
+slide in the manifest.</p>
+<p><code>FeedContainer</code> renders <code>FeedScroller</code>, which renders one
+<code>VideoPlayerItem</code> per delivery, calls <code>useFeedPrefetch</code> to warm upcoming
+lessons, and asks the <code>loadMoreDeliveries</code> <strong>server action</strong> for the next
+page as the user scrolls — see
+<a href="#signing-happens-in-one-place">Signing happens in one place</a>.
+<code>VideoPlayerItem</code> plays the narration over the slides (see
+<a href="#playback">Playback</a>) and reports progress through
+<code>src/lib/telemetry/video-beacon.ts</code>. Completing a watch extends the
+streak and can raise <code>HabitCelebrationModal</code>.</p>
+<h3 id="post-apiinngest"><code>POST /api/inngest</code></h3>
+<p>Hosts the three background functions. See below.</p>
+<h3 id="post-apiwebhooksstripe"><code>POST /api/webhooks/stripe</code></h3>
+<p>Verifies the signature with <code>STRIPE_WEBHOOK_SECRET</code>, then reconciles
+subscription state through <code>src/lib/billing/stripe-sync.ts</code> using the
+admin client. Webhooks arrive without a user session, which is why this
+path is service-role.</p>
+<h3 id="get-apicrondispatch-daily-drops"><code>GET /api/cron/dispatch-daily-drops</code></h3>
+<p>Authorised by <code>CRON_SECRET</code>, not by a user session. Triggers the daily
+distribution and the push notifications in
+<code>src/lib/notifications/dispatcher.ts</code>.</p>
+<h2 id="the-generation-pipeline">The generation pipeline</h2>
+<p><code>src/app/api/inngest/route.ts</code> defines three functions on the Inngest v4
+client from <code>src/lib/inngest/client.ts</code>.</p>
+<p><strong><code>schedule-daily-video-generation</code></strong> — cron. Fetches active professions,
+picks a topic for each, inserts a <code>generated_videos</code> row in <code>pending</code>, and
+emits one generate event per profession.</p>
+<p><strong><code>microlearn-video-generation-pipeline</code></strong> — the work, one durable step
+each so a failure resumes rather than restarts:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set-status-scripting</code></td>
+<td>marks the row in progress</td>
+</tr>
+<tr>
+<td><code>generate-script-gemini</code></td>
+<td><code>src/lib/ai/script-generator.ts</code>, <code>gemini-3.7-flash</code></td>
+</tr>
+<tr>
+<td><code>synthesize-audio-gemini-tts</code></td>
+<td><code>src/lib/ai/tts-alignment.ts</code>; uploads the <code>.wav</code> to <code>narration/&lt;slug&gt;/&lt;id&gt;.wav</code></td>
+</tr>
+<tr>
+<td><code>generate-slides</code></td>
+<td><code>src/lib/ai/slide-generator.ts</code>, one image per scene, to <code>slides/&lt;slug&gt;/&lt;id&gt;/&lt;n&gt;.png</code></td>
+</tr>
+<tr>
+<td><code>ingest-assets-to-supabase</code></td>
+<td>records the paths and the slide manifest; nothing is fetched or re-uploaded</td>
+</tr>
+<tr>
+<td><code>distribute-feed-deliveries</code></td>
+<td>a <code>user_feed_deliveries</code> row per eligible subscriber</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>handle-pipeline-failure</code></strong> — marks the video row failed with the error,
+so a stuck generation is visible instead of silently absent.</p>
+<h3 id="why-slides-and-not-generated-video">Why slides and not generated video</h3>
+<p><code>gemini-omni-1.1-flash</code> will generate real footage, and it bills about
+<strong>$0.10 per second of 720p video</strong> — roughly <strong>$6.00</strong> for a single
+60-second lesson, against about <strong>$0.32</strong> for eight slides plus
+narration. At four professions a day that is the difference between
+~$720 and ~$39 a month. A talking diagram does not need generated video,
+so the pipeline draws one image per script beat and cross-fades them over
+the voice.</p>
+<h3 id="narration-is-the-clock">Narration is the clock</h3>
+<p><code>synthesizeSpeechWithAlignment</code> returns the audio, its <strong>measured</strong>
+duration, and word timings. <code>buildSlideManifest</code> scales every cue point
+to that measured duration rather than to the script's own scene
+boundaries: the script proposes a pace, TTS is what actually happened,
+and the slides have to follow the voice.</p>
+<p>Two details of <code>gemini-3.1-flash-tts-preview</code> are load-bearing. It
+returns <strong>raw PCM</strong> (<code>audio/l16; rate=24000</code>), which <code>pcmToWav()</code> wraps
+in a RIFF header — the browser will not play the bare payload. And the
+alignment call is handed the <strong>original script text</strong>, not just the
+audio; without it the aligner transcribes what it hears and drifts
+(&quot;sixty&quot; where the script said &quot;60-second&quot;), so the word timings stop
+matching the captions.</p>
+<p>If alignment fails, <code>proportionalAlignment()</code> distributes timings by word
+length. Degraded cues beat no lesson.</p>
+<h2 id="signing-happens-in-one-place">Signing happens in one place</h2>
+<p><code>src/lib/feed/deliveries.ts</code> owns turning a delivery row into something
+the player can render: <code>DELIVERY_SELECT</code> (the columns, including
+<code>ai_metadata</code>) and <code>signDeliveries()</code> (signed URLs for the narration,
+the poster and every slide). Both the home page and the
+<code>loadMoreDeliveries</code> server action call it.</p>
+<p>It is one module because it used to be two, and the copies drifted into
+a real defect: the first five lessons rendered and everything loaded by
+scrolling came back as a black player. The pagination copy used
+<code>getPublicUrl</code> on private buckets, named two buckets that do not exist
+(<code>videos</code>, <code>thumbnails</code>), and ran in the browser — where the dev bypass
+has no session for storage RLS to authorise. All three failures are
+silent, because <code>getPublicUrl</code> is a string builder that never contacts
+the server.</p>
+<p>The poster is slide 1, so it lives in <code>learning-videos</code> with the other
+slides even though the column is <code>thumbnail_storage_path</code> and a
+<code>learning-thumbnails</code> bucket exists. Nothing writes to that bucket.</p>
+<h2 id="playback">Playback</h2>
+<p><code>VideoPlayerItem</code> mounts a <code>&lt;video&gt;</code> for the narration and every slide as
+an absolutely-positioned <code>next/image</code>, opacity-switched on <code>currentTime</code>
+against the manifest's cue points. All slides stay mounted — swapping
+<code>src</code> would re-fetch and flash. If <code>currentTime</code> falls outside every cue
+(the audio ran slightly long), it holds the nearest slide rather than
+showing black.</p>
+<p><code>hls.js</code> is still wired up but is now the <strong>fallback</strong> path: the player
+only reaches for it when the source URL ends in <code>.m3u8</code>. Handing hls.js a
+plain <code>.wav</code> makes it fail where the browser would simply have played the
+file, so a non-manifest URL is assigned straight to <code>videoEl.src</code>.</p>
+<p>Inngest here is <strong>v4</strong>: <code>createFunction</code> takes two arguments and the
+trigger goes inside the config object as <code>triggers</code>. The three-argument v3
+form does not compile.</p>
+<h2 id="billing">Billing</h2>
+<p><code>src/lib/billing/entitlements.ts</code> is pure: <code>calculateEntitlements</code> maps a
+plan and status to what is unlocked, with no I/O. That is what makes it
+the one thing under unit test. The gating decision in <code>page.tsx</code> calls it;
+<code>src/lib/actions/billing.ts</code> is the server action behind the upgrade
+control; <code>src/lib/billing/stripe-sync.ts</code> writes subscription state back
+from webhooks.</p>
+<h2 id="boundaries-worth-keeping">Boundaries worth keeping</h2>
+<ul>
+<li><strong>Server actions mutate; client components do not write directly.</strong>
+<code>src/lib/actions/feed.ts</code> owns watch progress and bookmarks.</li>
+<li><strong>The service role key never reaches the browser.</strong> Only <code>admin.ts</code> and
+route handlers touch it. Anything prefixed <code>NEXT_PUBLIC_</code> is public.</li>
+<li><strong>Entitlement decisions happen on the server.</strong> The client renders what
+it is handed; it does not decide what is unlocked.</li>
+<li><strong>Generated types are generated.</strong> Re-run <code>supabase gen types</code> after a
+migration instead of editing <code>database.types.ts</code>.</li>
+</ul>
+
+</body>
+</html>

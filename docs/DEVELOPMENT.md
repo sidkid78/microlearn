@@ -77,7 +77,7 @@ npm run seed:dev                  # creates the local user, prints its id
 npm run seed:lesson               # generates a real lesson for that user
 ```
 
-`src/app/page.tsx` falls back to `DEV_BYPASS_USER_ID` when there is no
+`src/app/page.tsx` falls back to `DEV_BYPASS_USER_ID` when there is no session (if set), or renders a Sign-in CTA linking to `/login` and `/signup`.
 session, and **switches to the service-role client** when it does.
 Skipping the auth check alone is not enough: every query below it still
 runs through RLS, which correctly denies an unauthenticated request. The
@@ -95,8 +95,7 @@ directly and refuses to run against a `NEXT_PUBLIC_SUPABASE_URL` that is
 not loopback.
 
 It is a standalone reimplementation, not a call into `src/lib/ai/`, so
-the two can drift: it currently scripts with `gemini-3.8-flash` where the
-pipeline uses `gemini-3.7-flash`. Treat a green `seed:lesson` as evidence
+the two can stay aligned: both now use `gemini-4-hydrogen` for scripting, `gemini-3.8-flash-tts` for TTS, and `gemini-3.1-flash-image` for slides. Treat a green `seed:lesson` as evidence
 the *approach* works, not as a test of the shipped pipeline.
 
 ## Testing on a phone

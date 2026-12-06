@@ -54,7 +54,7 @@ Picking the wrong one is the most common mistake in this codebase.
 | --- | --- | --- | --- |
 | `src/lib/supabase/server.ts` | server components, route handlers, server actions | anon + user session | rendering and paginating as the signed-in user |
 | `src/lib/supabase/admin.ts` | server only | **service role** | webhook reconciliation, cron dispatch, the dev bypass |
-| `src/lib/supabase/service.ts` | server only | **service role** | the Inngest pipeline, and nothing else |
+| `src/lib/supabase/admin.ts` | server only | **service role** | webhooks, admin queries, and the Inngest pipeline (`service.ts` was collapsed into `admin.ts`) |
 
 **There is no browser client.** There was one — `src/lib/supabase/client.ts`,
 used by `feed-scroller.tsx` to page the feed — and it was deleted along
@@ -136,7 +136,7 @@ each so a failure resumes rather than restarts:
 | Step | Does |
 | --- | --- |
 | `set-status-scripting` | marks the row in progress |
-| `generate-script-gemini` | `src/lib/ai/script-generator.ts`, `gemini-3.7-flash` |
+| `generate-script-gemini` | `src/lib/ai/script-generator.ts`, `gemini-4-hydrogen` |
 | `synthesize-audio-gemini-tts` | `src/lib/ai/tts-alignment.ts`; uploads the `.wav` to `narration/<slug>/<id>.wav` |
 | `generate-slides` | `src/lib/ai/slide-generator.ts`, one image per scene, to `slides/<slug>/<id>/<n>.png` |
 | `ingest-assets-to-supabase` | records the paths and the slide manifest; nothing is fetched or re-uploaded |
@@ -163,7 +163,7 @@ to that measured duration rather than to the script's own scene
 boundaries: the script proposes a pace, TTS is what actually happened,
 and the slides have to follow the voice.
 
-Two details of `gemini-3.1-flash-tts-preview` are load-bearing. It
+Two details of `gemini-3.8-flash-tts` are load-bearing. It
 returns **raw PCM** (`audio/l16; rate=24000`), which `pcmToWav()` wraps
 in a RIFF header — the browser will not play the bare payload. And the
 alignment call is handed the **original script text**, not just the

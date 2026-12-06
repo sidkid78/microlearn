@@ -12,3 +12,6 @@ out/
 # Agent working state
 .gemini-agent/
 .task_registry.json
+
+# Agent skills installed by `stripe agent setup`; local tooling, not app code
+.agents/

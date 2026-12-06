@@ -28,7 +28,7 @@ talking diagram. See
 | Language | TypeScript 5.9, `strict` |
 | Data | Supabase (Postgres, Auth, Storage, RLS) |
 | Background jobs | Inngest |
-| AI | `gemini-3.7-flash` (scripts), `gemini-3.1-flash-tts-preview` (narration + word timings), `gemini-3.1-flash-image` (slides) |
+| AI | `gemini-4-hydrogen` (scripts), `gemini-3.8-flash-tts` (narration + word timings), `gemini-3.1-flash-image` (slides) |
 | Media | narration `.wav` + slide images, cued from the measured audio length |
 | Billing | Stripe |
 | Styling | Tailwind CSS 4 |
@@ -79,7 +79,7 @@ call time until they are set:
 | `RESEND_API_KEY` | transactional email |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | web push |
 | `CRON_SECRET` | authorises the daily dispatch route |
-| `DEV_BYPASS_USER_ID` | local only — renders the feed without signing in |
+| `DEV_BYPASS_USER_ID` | local only — optional shortcut to render the feed without signing in (`/login`, `/signup`, `/auth/callback` are also available) |
 
 One key now covers generation. There is no ElevenLabs account and no
 Remotion Lambda deployment to stand up.
