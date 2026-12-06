@@ -7,6 +7,10 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 export async function createCheckoutSession(priceId: string): Promise<void> {
+  if (!priceId) {
+    throw new Error('Missing Stripe price ID.');
+  }
+
   const supabase = await createClient();
   const {
     data: { user },
@@ -67,8 +71,8 @@ export async function createCheckoutSession(priceId: string): Promise<void> {
         quantity: 1,
       },
     ],
-    success_url: `${origin}/feed?session_id={CHECKOUT_SESSION_ID}&upgrade=success`,
-    cancel_url: `${origin}/pricing?canceled=true`,
+    success_url: `${origin}/?session_id={CHECKOUT_SESSION_ID}&upgrade=success`,
+    cancel_url: `${origin}/?canceled=true`,
     subscription_data: {
       metadata: {
         supabase_uid: user.id,
@@ -108,7 +112,7 @@ export async function createCustomerPortalSession(): Promise<void> {
 
   const portalSession = await stripe.billingPortal.sessions.create({
     customer: profile.stripe_customer_id,
-    return_url: `${origin}/settings/billing`,
+    return_url: `${origin}/`,
   });
 
   redirect(portalSession.url);

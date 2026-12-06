@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { sanitizeRedirectPath } from '../auth/redirect';
 import type { Database } from '@/lib/database.types';
 import { DB_SCHEMA } from './schema';
 
@@ -48,9 +49,9 @@ export async function updateSession(request: NextRequest) {
   }
 
   if (user && (pathname === '/login' || pathname === '/signup')) {
-    const url = request.nextUrl.clone();
-    url.pathname = '/feed';
-    return NextResponse.redirect(url);
+    const safeRedirectTo = sanitizeRedirectPath(request.nextUrl.searchParams.get('redirectTo'));
+    const redirectUrl = new URL(safeRedirectTo, request.url);
+    return NextResponse.redirect(redirectUrl);
   }
 
   return supabaseResponse;

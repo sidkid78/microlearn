@@ -3,8 +3,8 @@ import './globals.css';
 import type { ReactNode } from 'react';
 
 export const metadata = {
-  title: 'Project Management MCP',
-  description: 'Agentic project management dashboard',
+  title: 'Microlearn',
+  description: 'Daily micro-learning video drops tailored to your craft.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

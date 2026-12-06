@@ -6,16 +6,20 @@ import { VideoPlayerItem } from './video-player-item';
 import { useFeedPrefetch } from '@/lib/hooks/use-feed-prefetch';
 import { Volume2, VolumeX, Flame, Loader2 } from 'lucide-react';
 import { loadMoreDeliveries as loadMoreDeliveriesAction } from '@/lib/actions/feed';
+import { SignOutButton } from '@/components/auth/sign-out-button';
 
 interface FeedScrollerProps {
   deliveries: DeliveryWithVideo[];
   streak: { current_streak: number; longest_streak: number } | null;
   userId: string;
+  /** Show sign-out in the HUD. It lives here, beside the sound toggle, because
+   *  a separate fixed button in the same corner sat on top of that toggle. */
+  canSignOut?: boolean;
 }
 
 const PAGE_SIZE = 5;
 
-export function FeedScroller({ deliveries, streak, userId }: FeedScrollerProps) {
+export function FeedScroller({ deliveries, streak, userId, canSignOut = false }: FeedScrollerProps) {
   const [feedDeliveries, setFeedDeliveries] = useState<DeliveryWithVideo[]>(deliveries);
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isGlobalMuted, setIsGlobalMuted] = useState<boolean>(true);
@@ -166,24 +170,27 @@ export function FeedScroller({ deliveries, streak, userId }: FeedScrollerProps) 
             all, just pictures with no explanation.
             So while muted the control says what it is instead of being a
             bare icon in a corner, and it goes quiet once sound is on. */}
-        <button
-          onClick={toggleGlobalMute}
-          className={
-            isGlobalMuted
-              ? 'pointer-events-auto flex h-10 items-center gap-2 rounded-full bg-amber-500 px-4 text-sm font-bold text-black shadow-lg active:scale-95 transition-transform animate-pulse'
-              : 'pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white shadow-lg active:scale-95 transition-transform'
-          }
-          aria-label={isGlobalMuted ? 'Turn on sound' : 'Mute feed'}
-        >
-          {isGlobalMuted ? (
-            <>
-              <VolumeX className="w-5 h-5" />
-              <span>Tap for sound</span>
-            </>
-          ) : (
-            <Volume2 className="w-5 h-5 text-emerald-400" />
-          )}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={toggleGlobalMute}
+            className={
+              isGlobalMuted
+                ? 'pointer-events-auto flex h-10 items-center gap-2 rounded-full bg-amber-500 px-4 text-sm font-bold text-black shadow-lg active:scale-95 transition-transform animate-pulse'
+                : 'pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white shadow-lg active:scale-95 transition-transform'
+            }
+            aria-label={isGlobalMuted ? 'Turn on sound' : 'Mute feed'}
+          >
+            {isGlobalMuted ? (
+              <>
+                <VolumeX className="w-5 h-5" />
+                <span>Tap for sound</span>
+              </>
+            ) : (
+              <Volume2 className="w-5 h-5 text-emerald-400" />
+            )}
+          </button>
+          {canSignOut && <SignOutButton compact className="pointer-events-auto" />}
+        </div>
       </header>
 
       {/* Snap Scroll Viewport */}
