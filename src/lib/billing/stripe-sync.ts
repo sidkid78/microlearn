@@ -110,15 +110,20 @@ export async function linkCustomerToProfile(
     throw new Error('Checkout session missing client_reference_id or customer ID.');
   }
 
-  const { error } = await supabaseAdmin
+  const { data, error } = await supabaseAdmin
     .from('profiles')
     .update({
       stripe_customer_id: customerId,
       updated_at: new Date().toISOString(),
     })
-    .eq('id', userId);
+    .eq('id', userId)
+    .select('id');
 
-  if (error) {
-    throw new Error(`Failed to assign stripe_customer_id to user ${userId}: ${error.message}`);
+  // Zero rows is a failure too: the payment would otherwise be recorded
+  // against nobody, and Stripe should retry once the profile exists.
+  if (error || !data?.length) {
+    throw new Error(
+      `Failed to assign stripe_customer_id to user ${userId}: ${error?.message ?? 'no profile row'}`
+    );
   }
 }

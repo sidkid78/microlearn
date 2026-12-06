@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server';
+import { ensureProfile } from '@/lib/supabase/ensure-profile';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { FeedContainer } from '@/components/feed/feed-container';
 import { DailyDropLockedCard } from '@/components/feed/daily-drop-locked-card';
@@ -42,6 +43,10 @@ export default async function Home() {
   // the webhooks and the pipeline already use — while a real session
   // keeps using the session client and stays subject to RLS.
   const supabase = user ? sessionClient : getSupabaseAdmin();
+
+  // A user whose account another app on the shared project created has no
+  // microlearn profile yet; give them one before anything reads it.
+  if (user) await ensureProfile(sessionClient);
 
   // Check user entitlements before proceeding with expensive feed data fetching
   const entitlements = await checkUserEntitlements(userId, supabase);

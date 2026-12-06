@@ -339,6 +339,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_profile_for: {
+        Args: { p_email: string; p_meta: Json; p_user_id: string }
+        Returns: undefined
+      }
+      ensure_profile: { Args: Record<PropertyKey, never>; Returns: undefined }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {

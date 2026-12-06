@@ -1,6 +1,7 @@
 'use server';
 
 import { createClient } from '../supabase/server';
+import { ensureProfile } from '../supabase/ensure-profile';
 import { stripe } from '../stripe/client';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
@@ -14,6 +15,10 @@ export async function createCheckoutSession(priceId: string): Promise<void> {
   if (!user) {
     throw new Error('Authentication required.');
   }
+
+  // Without a profile there is nowhere to record the Stripe customer, and
+  // the webhook cannot find whose subscription it is.
+  await ensureProfile(supabase);
 
   const { data: profile } = await supabase
     .from('profiles')
@@ -36,10 +41,19 @@ export async function createCheckoutSession(priceId: string): Promise<void> {
     });
     customerId = customer.id;
 
-    await supabase
+    const { data: saved, error: saveError } = await supabase
       .from('profiles')
       .update({ stripe_customer_id: customerId })
-      .eq('id', user.id);
+      .eq('id', user.id)
+      .select('id');
+
+    // Refuse to send the user to a checkout whose payment could not be
+    // attributed to them.
+    if (saveError || !saved?.length) {
+      throw new Error(
+        `Could not save Stripe customer ${customerId} to profile ${user.id}: ${saveError?.message ?? 'no profile row updated'}`
+      );
+    }
   }
 
   const session = await stripe.checkout.sessions.create({

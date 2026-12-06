@@ -48,10 +48,17 @@ export function VideoPlayerItem({
   const lastTapRef = useRef<number>(0);
   const singleTapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // A slide whose URL could not be signed comes through with url ''. Drop it
+  // rather than render <Image src="">: that shows a black frame, makes the
+  // browser refetch the page, and hides the real fault (storage access).
+  const slides = useMemo(
+    () => (delivery.video.slides ?? []).filter((slide) => slide.url),
+    [delivery.video.slides]
+  );
+
   // The slide showing right now. A lesson is an audio track plus cue
   // points, so this is what used to be a frame of rendered video: the
   // switching happens here instead of in a render farm.
-  const slides = delivery.video.slides ?? [];
   const activeSlide = useMemo(() => {
     if (slides.length === 0) return null;
     return (
