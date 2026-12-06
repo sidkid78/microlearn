@@ -92,12 +92,12 @@ export async function generateLessonMagicLink(
     type: 'magiclink',
     email,
     options: {
-      redirectTo: `${siteUrl}/feed?deliveryId=${deliveryId}`,
+      redirectTo: `${siteUrl}/?deliveryId=${deliveryId}`,
     },
   });
 
   if (error || !data.properties?.action_link) {
-    return `${siteUrl}/feed?deliveryId=${deliveryId}`;
+    return `${siteUrl}/?deliveryId=${deliveryId}`;
   }
 
   return data.properties.action_link;

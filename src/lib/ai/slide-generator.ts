@@ -24,7 +24,7 @@ import type { ScriptScene } from './script-generator';
  * image; regenerating one bad second of MP4 costs the whole render.
  */
 
-const IMAGE_MODEL = 'gemini-3.1-flash-image';
+export const IMAGE_MODEL = 'gemini-3.1-flash-image';
 
 export interface Slide {
   sequence: number;

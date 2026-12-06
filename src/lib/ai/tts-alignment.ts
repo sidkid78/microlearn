@@ -22,7 +22,7 @@ import { GoogleGenAI } from '@google/genai';
  * video was built from.
  */
 
-const TTS_MODEL = 'gemini-3.1-flash-tts-preview';
+export const TTS_MODEL = 'gemini-3.8-flash-tts';
 const ALIGN_MODEL = 'gemini-3.8-flash';
 const SAMPLE_RATE = 24000;
 const BYTES_PER_SAMPLE = 2; // 16-bit mono

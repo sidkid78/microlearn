@@ -1,9 +1,10 @@
 import { serve } from "inngest/next";
 import { inngest, type VideoGenerationEventData } from "../../../lib/inngest/client";
-import { generateInstructionalScript } from "../../../lib/ai/script-generator";
-import { synthesizeSpeechWithAlignment } from "../../../lib/ai/tts-alignment";
-import { buildSlideManifest, generateSlides } from "../../../lib/ai/slide-generator";
-import { getSupabaseAdmin } from "../../../lib/supabase/service";
+import { generateInstructionalScript, SCRIPT_MODEL } from "../../../lib/ai/script-generator";
+import { synthesizeSpeechWithAlignment, TTS_MODEL } from "../../../lib/ai/tts-alignment";
+import { buildSlideManifest, generateSlides, IMAGE_MODEL } from "../../../lib/ai/slide-generator";
+import { getSupabaseAdmin } from "../../../lib/supabase/admin";
+import { distributeFeedDeliveries } from "../../../lib/inngest/video-pipeline";
 
 const processVideoGenerationPipeline = inngest.createFunction(
   {
@@ -123,9 +124,9 @@ const processVideoGenerationPipeline = inngest.createFunction(
             palette: scriptResult.color_palette,
             scenes: scriptResult.scenes,
             slides,
-            script_model: "gemini-3.8-flash",
-            tts_model: "gemini-3.1-flash-tts-preview",
-            image_model: "gemini-3.1-flash-image",
+            script_model: SCRIPT_MODEL,
+            tts_model: TTS_MODEL,
+            image_model: IMAGE_MODEL,
           })),
         })
         .eq("id", videoId);
@@ -136,26 +137,10 @@ const processVideoGenerationPipeline = inngest.createFunction(
     });
 
     await step.run("distribute-feed-deliveries", async () => {
-      const today = new Date().toISOString().split("T")[0];
-
-      const { data: users, error: userQueryErr } = await supabaseAdmin
-        .from("profiles")
-        .select("id, tier_id")
-        .eq("selected_profession_id", topicId)
-        .in("subscription_status", ["active", "trialing"]);
-
-      if (userQueryErr || !users || users.length === 0) return;
-
-      const deliveries = users.map((user) => ({
-        user_id: user.id,
-        video_id: videoId,
-        scheduled_for: today,
-        status: "queued" as const,
-      }));
-
-      await supabaseAdmin
-        .from("user_feed_deliveries")
-        .upsert(deliveries, { onConflict: "user_id,video_id,scheduled_for" });
+      return await distributeFeedDeliveries(supabaseAdmin, {
+        topicId,
+        videoId,
+      });
     });
 
     return { success: true, videoId };

@@ -20,8 +20,8 @@ const AI_KEY = env.GEMINI_API_KEY || env.GOOGLE_API_KEY;
 if (!/127\.0\.0\.1|localhost/.test(URL_)) throw new Error(`refusing non-local: ${URL_}`);
 if (!AI_KEY) throw new Error('set GEMINI_API_KEY in .env.local');
 
-const SCRIPT_MODEL = 'gemini-3.8-flash';
-const TTS_MODEL = 'gemini-3.1-flash-tts-preview';
+const SCRIPT_MODEL = 'gemini-4-hydrogen';
+const TTS_MODEL = 'gemini-3.8-flash-tts';
 const IMAGE_MODEL = 'gemini-3.1-flash-image';
 const PALETTE = { primary: '#f97316', accent: '#fbbf24', background: '#0f172a' };
 

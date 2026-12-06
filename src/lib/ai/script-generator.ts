@@ -1,5 +1,7 @@
 import { GoogleGenAI, Type, type Schema } from "@google/genai";
 
+export const SCRIPT_MODEL = 'gemini-4-hydrogen';
+
 export interface ScriptScene {
   sequence: number;
   start_second: number;
@@ -108,7 +110,7 @@ Topic: ${params.topicTitle}
 Difficulty: ${params.difficulty}/5`;
 
   const response = await ai.models.generateContent({
-    model: "gemini-3.7-flash",
+    model: SCRIPT_MODEL,
     contents: prompt,
     config: {
       systemInstruction,
