@@ -35,7 +35,11 @@ if (!/127\.0\.0\.1|localhost/.test(URL_)) {
   throw new Error(`refusing to seed a non-local project: ${URL_}`);
 }
 
-const h = { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' };
+// The app's tables live in the `microlearn` schema (shared Supabase project).
+const h = {
+  apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json',
+  'Accept-Profile': 'microlearn', 'Content-Profile': 'microlearn',
+};
 
 async function rest(path, init = {}) {
   const res = await fetch(`${URL_}/rest/v1/${path}`, {
@@ -57,7 +61,10 @@ async function ensureUser() {
   const res = await fetch(`${URL_}/auth/v1/admin/users`, {
     method: 'POST',
     headers: h,
-    body: JSON.stringify({ email: EMAIL, password: PASSWORD, email_confirm: true }),
+    body: JSON.stringify({
+      email: EMAIL, password: PASSWORD, email_confirm: true,
+      user_metadata: { app: 'microlearn' },
+    }),
   });
   const body = await res.json();
   if (!res.ok) throw new Error(`create user -> ${JSON.stringify(body)}`);

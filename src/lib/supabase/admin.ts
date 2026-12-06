@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/database.types';
+import { DB_SCHEMA } from './schema';
 
 let _supabaseAdmin: SupabaseClient<Database> | null = null;
 
@@ -13,6 +14,7 @@ export function getSupabaseAdmin(): SupabaseClient<Database> {
     }
 
     _supabaseAdmin = createClient<Database>(supabaseUrl, supabaseServiceKey, {
+      db: { schema: DB_SCHEMA },
       auth: {
         autoRefreshToken: false,
         persistSession: false,

@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Database } from '@/lib/database.types';
 import type { DeliveryWithVideo, SlideCue } from '@/lib/types/feed';
 
 /**
@@ -70,7 +71,7 @@ interface StoredSlide {
 }
 
 export async function signDeliveries(
-  supabase: SupabaseClient<never>,
+  supabase: SupabaseClient<Database>,
   rows: unknown[]
 ): Promise<DeliveryWithVideo[]> {
   async function signed(path: string | null | undefined): Promise<string> {

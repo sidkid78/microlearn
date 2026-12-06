@@ -13,7 +13,7 @@ export interface UserEntitlements {
 }
 
 export interface EntitlementInput {
-  subscriptionStatus: Database['public']['Enums']['subscription_status'] | string;
+  subscriptionStatus: Database['microlearn']['Enums']['subscription_status'] | string;
   tierSlug?: string | null;
   maxProfessions?: number | null;
   longestStreak?: number | null;

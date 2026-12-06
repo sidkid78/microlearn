@@ -25,7 +25,11 @@ const TTS_MODEL = 'gemini-3.1-flash-tts-preview';
 const IMAGE_MODEL = 'gemini-3.1-flash-image';
 const PALETTE = { primary: '#f97316', accent: '#fbbf24', background: '#0f172a' };
 
-const h = { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' };
+// The app's tables live in the `microlearn` schema (shared Supabase project).
+const h = {
+  apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json',
+  'Accept-Profile': 'microlearn', 'Content-Profile': 'microlearn',
+};
 const ai = new GoogleGenAI({ apiKey: AI_KEY });
 
 const rest = async (path, init = {}) => {
